@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Usuarios</h3>
+<table class="table table-striped">
+  <thead>
+    <tr><th>ID</th><th>Usuario</th><th>Activo</th><th>Allowed IPs</th><th>Notas</th><th>Acciones</th></tr>
+  </thead>
+  <tbody>
+    {% for u in users %}
+    <tr>
+      <td>{{ u.id }}</td>
+      <td>{{ u.username }}</td>
+      <td>{{ "Sí" if u.active else "No" }}</td>
+      <td>{{ u.allowed_ips | join(", ") }}</td>
+      <td>{{ u.notes }}</td>
+      <td>
+        <a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin_edit', user_id=u.id) }}">Editar</a>
+        <form method="post" action="{{ url_for('admin_delete', user_id=u.id) }}" style="display:inline" onsubmit="return confirm('Eliminar usuario?');">
+          <button class="btn btn-sm btn-outline-danger">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

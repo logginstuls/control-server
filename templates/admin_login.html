@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4 class="card-title">Login Administrador</h4>
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">Admin token</label>
+            <input name="admin_token" class="form-control" placeholder="Introduce ADMIN_TOKEN">
+            <div class="form-text">Coloca aquí el token de administración (el que definiste en .env).</div>
+          </div>
+          <button class="btn btn-primary" type="submit">Entrar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
